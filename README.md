@@ -2,7 +2,7 @@
 
 Yitzchak Shmalo
 
-The paper is [main.pdf](main.pdf); its LaTeX source is [main.tex](main.tex).
+The paper is [main.pdf](main.pdf); its LaTeX source is [main.tex](main.tex). It is archived on Zenodo at [doi:10.5281/zenodo.25483532](https://doi.org/10.5281/zenodo.25483532).
 
 Let D be the inverse, in infinite volume, of the truncated two-point function of the nearest-neighbour ferromagnetic
 Ising model on Z^d. We prove that -D(x, θy) is a positive semidefinite kernel on each side of every coordinate or
