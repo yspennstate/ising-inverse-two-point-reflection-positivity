@@ -1,0 +1,721 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink,nosort]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\artanh}{artanh}
+\title{Reflection positivity of the inverse two-point function of the Ising model}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D$ be the inverse, in infinite volume, of the truncated two-point function of the nearest-neighbour ferromagnetic
+Ising model on $\Z^d$. We prove that $-D(x,\theta y)$ is a positive semidefinite kernel on each side of every coordinate
+or diagonal reflection plane, at every temperature. Consequently $-D$ is nonnegative on the coordinate axes and on the
+diagonals of the coordinate planes, and along these rays it is the moment sequence of a positive measure on $[0,1]$.
+When one spin is predicted linearly from all the others, the coefficients on the $2d$ coordinate half-axes have sum at
+most one, and in the plus state the coefficient of a nearest neighbour is strictly less than $1/(2d)$. At the critical point of the cubic
+lattice this coefficient lies strictly between $1/8$ and $1/6$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 82B20, 60K35, 82B27.
+
+\noindent\textit{Keywords.} Ising model, reflection positivity, direct correlation function, inverse covariance,
+infrared bound, critical point.
+
+\section{Introduction}\label{sec:intro}
+
+Reflection positivity was introduced by Osterwalder and Schrader~\cite{OS73} in Euclidean field theory and became a tool
+for lattice spin systems through the work of Fr\"ohlich, Simon and Spencer~\cite{FSS76} and of Fr\"ohlich, Israel, Lieb
+and Simon~\cite{FILS78}. For the Ising model it gives the infrared bound on the two-point function, the monotonicity
+inequalities of Messager and Miracle-Sol\'e~\cite{MMS77}. It also gives a representation of the two-point function along a
+coordinate axis as the moments of a positive measure, which Aizenman and Duminil-Copin~\cite{ADC21} used in their proof
+of triviality in four dimensions. Qiu~\cite{Qiu26b} obtained moment representations for both coordinate and diagonal
+reflections and deduced rotational invariance of scaling limits of the two-point function in three dimensions. This paper
+carries the method from the two-point function to its inverse. We prove that the inverse two-point function is
+reflection negative across every coordinate and diagonal plane, at every temperature, and we draw from this its sign on
+the axes and diagonals, a bound on its sum over the axes, and two-sided bounds at the critical point.
+
+\phantomsection\label{n:model}Consider the Ising model on $\Z^d$, $d\ge1$, with energy $-\sum_{x\sim y}\sigma_x\sigma_y$ over pairs of
+nearest neighbours, inverse temperature $\beta>0$ and spins $\sigma_x=\pm1$. Let $\mu$ be the free or the plus state in
+infinite volume, and write
+\begin{equation}\label{eq:G}
+ G(x-y)=\Cov_\mu(\sigma_x,\sigma_y).
+\end{equation}
+The inverse $D$ of $G$ is constructed in \cref{sec:inverse}. It is a function on $\Z^d$ with $D(0)\ge1$, and
+\begin{equation}\label{eq:K}
+ K(x)=-D(x)\qquad(x\ne0)
+\end{equation}
+has the following meaning. The best affine prediction of $\sigma_0$ from all the other spins, in mean square, has
+coefficient $K(x)/D(0)$ at $\sigma_x$. In the plus state away from criticality, and in the free state for $\beta<\beta_c$,
+$D$ is the convolution inverse of $G$, so up to a normalization $K$ is the direct correlation function of Ornstein and Zernike~\cite{OZ14}. Their theory takes the direct
+correlation to be short ranged and to carry the sign of the interaction. The Griffiths inequalities make $G$ nonnegative,
+but a matrix with nonnegative entries can have an inverse with off-diagonal entries of both signs, and no general sign is
+known for $K$.
+
+\subsection{Results}\label{sec:results}
+\phantomsection\label{n:theta}We use three families of reflections $\theta$ of $\Z^d$: in a \emph{bond plane} $\{x_a=k+\frac12\}$, in a
+\emph{site plane} $\{x_a=k\}$, and in a \emph{diagonal plane} $\{x_a-x_b=k\}$ or $\{x_a+x_b=k\}$, with $a\ne b$ and
+$k\in\Z$. \phantomsection\label{n:side}Let $\Lambda_+$ be the set of sites strictly on one side of the plane.
+
+\begin{theorem}\label{thm:rp}
+Let $d\ge1$ and $\beta>0$, let $\mu$ be the free or the plus state, and let $\theta$ be one of the reflections above. For
+every finitely supported $f:\Lambda_+\to\R$,
+\begin{equation}\label{eq:rp}
+ -\sum_{x,y\in\Lambda_+}f(x)f(y)\,D(x-\theta y)\ \ge\ 0 .
+\end{equation}
+\end{theorem}
+
+The proof uses only the reflection positivity of $G$ and the fact that inversion reverses the order of positive definite
+matrices. In a finite volume it is three lines long. The sites on the plane are excluded from \eqref{eq:rp}, and they must
+be, since $D(0)>0$.
+
+\phantomsection\label{n:coords}Write $e_1,\dots,e_d$ for the coordinate vectors, and $(n,u)$ for the site with first coordinate $n$ and
+remaining coordinates $u\in\Z^{d-1}$. \phantomsection\label{n:torus}Let $\T=\R/2\pi\Z$.
+
+\begin{theorem}\label{thm:moments}
+Under the assumptions of \cref{thm:rp} the following hold.
+\begin{enumerate}
+\item[\textup{(i)}] There is a finite positive measure $\rho$ on $[0,1]\times\T^{d-1}$ such that
+\begin{equation}\label{eq:moments}
+ K(n,u)=\int \lambda^{n-1}e^{ik\cdot u}\,d\rho(\lambda,k)\qquad(n\ge1,\ u\in\Z^{d-1}).
+\end{equation}
+Here $0^0=1$. In particular $K(ne_1)\ge0$, the sequence $(K(ne_1))_{n\ge1}$ is completely monotone, and $|K(n,u)|\le K(ne_1)$.
+\item[\textup{(ii)}] If $d\ge2$, then $(K(n(e_1+e_2)))_{n\ge1}$ is the moment sequence of a finite positive measure on
+$[0,1]$, and the matrix $(K(me_1+ne_2))_{m,n\ge1}$ is positive semidefinite.
+\end{enumerate}
+\end{theorem}
+
+By symmetry the same statements hold for all coordinate axes and for all the diagonals $\pm e_a\pm e_b$.
+\Cref{fig:planes} shows the rays on which the sign of $K$ is determined.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.62]
+ \begin{scope}
+  \foreach \x in {0,...,5} \foreach \y in {0,...,5} \fill (\x,\y) circle (1.3pt);
+  \draw[thick] (2.5,-0.5)--(2.5,5.5); \node[below] at (2.5,-0.6) {bond plane};
+  \draw[very thin] (1,4)--(4,4); \draw[fill=white,thick] (4,4) circle (4pt); \fill (1,4) circle (4pt);
+  \node[above] at (4,4.1) {$y$}; \node[above] at (1,4.1) {$\theta y$};
+ \end{scope}
+ \begin{scope}[xshift=8cm]
+  \foreach \x in {0,...,5} \foreach \y in {0,...,5} \fill (\x,\y) circle (1.3pt);
+  \draw[thick] (-0.5,-0.5)--(5.5,5.5); \node[below] at (2.5,-0.6) {diagonal plane};
+  \draw[very thin] (4,1)--(1,4); \draw[fill=white,thick] (4,1) circle (4pt); \fill (1,4) circle (4pt);
+  \node[right] at (4.1,0.8) {$y$}; \node[left] at (0.9,4.2) {$\theta y$};
+ \end{scope}
+ \begin{scope}[xshift=18.5cm,yshift=2.5cm]
+  \draw[very thin] (-3.5,0)--(3.5,0) (0,-3.5)--(0,3.5) (-3.4,-3.4)--(3.4,3.4) (-3.4,3.4)--(3.4,-3.4);
+  \foreach \x in {-3,...,3} \foreach \y in {-3,...,3} \draw[fill=white] (\x,\y) circle (3pt);
+  \foreach \n in {1,2,3} {\foreach \p in {(\n,0),(-\n,0),(0,\n),(0,-\n),(\n,\n),(-\n,\n),(\n,-\n),(-\n,-\n)}
+     \fill \p circle (3.6pt);}
+  \draw[fill=white,thick] (-0.16,-0.16) rectangle (0.16,0.16);
+  \node[below] at (0,-3.6) {sign of $K$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left and centre: a bond plane and a diagonal plane in a coordinate plane of $\Z^d$. \Cref{thm:rp} says that
+$-D(x-\theta y)$ is positive semidefinite for $x,y$ strictly on one side. Right: the origin is the square, and the solid
+sites are those where $K\ge0$ follows by taking $x=y$. At the open sites only upper bounds for $|K|$ are obtained.}
+\label{fig:planes}
+\end{figure}
+
+\phantomsection\label{n:q}Let $q=K(e_1)/D(0)$ be the coefficient of one nearest neighbour in the best affine prediction of $\sigma_0$.
+
+\begin{theorem}\label{thm:sum}
+Let $d\ge1$ and $\beta>0$, and let $\mu$ be the free or the plus state. Then
+\begin{equation}\label{eq:sum}
+ 2d\sum_{n\ge1}K(ne_1)\ \le\ D(0).
+\end{equation}
+In the plus state, $q<1/(2d)$.
+\end{theorem}
+
+The left side of \eqref{eq:sum} is the sum of $K$ over the $2d$ coordinate half-axes. The sites off the axes may carry
+entries of either sign. The point of the proof is that their total contribution, with suitable weights, is nonnegative.
+
+\phantomsection\label{n:betac}Let $\beta_c=\beta_c(d)$ be the critical inverse temperature.
+
+\begin{theorem}\label{thm:crit}
+At $\beta=\beta_c(3)$ on the cubic lattice, $\dfrac18<q<\dfrac16$. Moreover $2d\,q\to1$ as $d\to\infty$ with
+$\beta=\beta_c(d)$.
+\end{theorem}
+
+The second statement shows that the constant $1/(2d)$ in \cref{thm:sum} is asymptotically sharp. The lower bounds rest on
+an inequality of independent interest for the free state at every temperature, \cref{prop:bond}:
+\begin{equation}\label{eq:bondintro}
+ K(e_1)\ \ge\ \frac{t}{1+t^2-2t\,G(e_1)},\qquad t=\tanh\beta .
+\end{equation}
+It is an equality in one dimension.
+
+\subsection{Relation to earlier work}\label{sec:earlier}
+The representation \eqref{eq:moments} for $G$ in place of $K$ is classical for coordinate reflections; see
+\cite[Section~5]{ADC21} and, for diagonal reflections, \cite{Qiu26b}. For a fixed transverse momentum it says that the
+Fourier transform of $G$ is a Stieltjes function of $2-2\cos k_1$. The reciprocal of a Stieltjes function is a complete
+Bernstein function \cite[Chapter~7]{SSV12}, and this is another route to part~(i) of \cref{thm:moments} when the
+transforms are regular; its continuum analogue is the spectral representation of the inverse propagator. The argument
+given here needs no regularity and no Fourier transform, so it applies at the critical point, in the presence of spontaneous
+magnetization, and to diagonal planes, where the two half-spaces are exchanged by a map that is not a reversal of one
+coordinate. \Cref{thm:sum} combines the two kinds of planes and has no counterpart for a single direction.
+
+The infrared bound of \cite{FSS76} controls the Fourier transform of $G$ from above, hence that of $D$ from below. It
+gives no sign for an individual entry $D(x)$. For $\beta\ne\beta_c$ the directional decay rate of $G$ and its
+Ornstein--Zernike prefactor were obtained by Campanino, Ioffe and Velenik~\cite{CIV03} below $\beta_c$ by a different
+decomposition into irreducible pieces, whose weights are positive by construction but are not the entries of $D$.
+
+The paper is organized as follows. \Cref{sec:inverse} constructs $D$ in infinite volume by duality in the closed span
+of the spins, without assuming summability of $G$. \Cref{sec:rp} proves \cref{thm:rp} by a Schur complement in finite
+volume and deduces the moment representations of \cref{thm:moments}. \Cref{sec:sum} combines the axial and the diagonal
+kernels into the inequality \eqref{eq:sum}. \Cref{sec:strict} proves its strict form; this is where the Markov property
+and the infrared bound enter. \Cref{sec:bond} proves the lower bound \eqref{eq:bondintro} for a nearest neighbour, and
+\cref{sec:crit} combines it with the infrared bound to prove \cref{thm:crit}.
+
+\section{The inverse in infinite volume}\label{sec:inverse}
+
+\phantomsection\label{n:states}The free state is the limit of the Gibbs measures in finite boxes with free boundary condition, and the plus
+state is the limit with all spins outside the box equal to $+1$. By the Griffiths and FKG inequalities both limits exist
+along every increasing sequence of boxes exhausting $\Z^d$ and do not depend on it
+\cite[Chapter~3]{FV17}. Both states are therefore invariant under all symmetries of $\Z^d$. They are Gibbs states, so
+conditionally on all the other spins
+\begin{equation}\label{eq:cond}
+ \E[\sigma_x\mid\sigma_y,\ y\ne x]=\tanh(\beta S_x),\qquad S_x=\sum_{y\sim x}\sigma_y .
+\end{equation}
+
+\phantomsection\label{n:bars}Put $\bar\sigma_x=\sigma_x-\E\sigma_x$ and let $H$ be the closed linear span of $\{\bar\sigma_x\}$ in
+$L^2(\mu)$, with norm $\|\cdot\|$ and inner product $\langle\cdot,\cdot\rangle$. Let
+\begin{equation}\label{eq:c}
+ c=\E\,\sech^2(\beta S_0)>0 .
+\end{equation}
+For a finite sum $X=\sum_y a_y\bar\sigma_y$, conditioning on all the spins except $\sigma_x$ gives
+\begin{equation}\label{eq:coef}
+ \|X\|^2\ \ge\ a_x^2\,\E\Var(\sigma_x\mid\sigma_y,\ y\ne x)=c\,a_x^2 .
+\end{equation}
+Hence $X\mapsto a_x$ is well defined and extends to a bounded functional on $H$. By the Riesz theorem there is a unique
+$v_x\in H$ with
+\begin{equation}\label{eq:dual}
+ \langle v_x,\bar\sigma_y\rangle=\delta_{xy}\qquad(y\in\Z^d),
+\end{equation}
+and we define
+\begin{equation}\label{eq:D}
+ D(x-y)=\langle v_x,v_y\rangle .
+\end{equation}
+Uniqueness in \eqref{eq:dual} and the invariance of $\mu$ show that the right side depends only on $x-y$ and that $D$ is
+invariant under the symmetries of $\Z^d$ fixing the origin. By \eqref{eq:coef}, \eqref{eq:dual} and $\|\bar\sigma_0\|\le1$,
+\begin{equation}\label{eq:D0}
+ 1\le D(0)\le 1/c .
+\end{equation}
+
+\begin{lemma}\label{lem:limit}
+Let $\Lambda$ be finite and $G_\Lambda=(G(x-y))_{x,y\in\Lambda}$. Then $G_\Lambda$ is invertible, and for fixed $x,y$ we
+have $(G_\Lambda^{-1})_{xy}\to D(x-y)$ as $\Lambda$ increases to $\Z^d$.
+\end{lemma}
+\begin{proof}
+Invertibility follows from \eqref{eq:coef}. \phantomsection\label{n:proj}Let $P_\Lambda$ be the orthogonal projection of $H$ onto the span
+of $\{\bar\sigma_z:z\in\Lambda\}$. For $x\in\Lambda$ the vector $P_\Lambda v_x$ lies in this span and satisfies
+$\langle P_\Lambda v_x,\bar\sigma_z\rangle=\delta_{xz}$ for $z\in\Lambda$. The coefficients of such a vector are the $x$-th
+row of $G_\Lambda^{-1}$, so $(G_\Lambda^{-1})_{xy}=\langle P_\Lambda v_x,P_\Lambda v_y\rangle$. Since $P_\Lambda\to1$ strongly
+on $H$, the limit is $\langle v_x,v_y\rangle$.
+\end{proof}
+
+\begin{remark}\label{rem:prediction}
+Let $w=\bar\sigma_0-v_0/D(0)$. By \eqref{eq:dual} and \eqref{eq:D} the coefficient functional at $0$ vanishes on $w$, so $w$
+is a limit of finite combinations of the $\bar\sigma_x$, $x\ne0$; and $v_0$ is orthogonal to all of these. Thus $w$ is the
+best linear prediction of $\bar\sigma_0$ from the other spins, and its coefficient at $x\ne0$ is
+$\langle w,v_x\rangle=K(x)/D(0)$.
+\end{remark}
+
+\section{Reflections}\label{sec:rp}
+
+\begin{lemma}\label{lem:rpG}
+Let $\theta$ be a reflection as in \cref{thm:rp}, and let $\overline{\Lambda}_+$ be $\Lambda_+$ together with the sites on
+the plane. For every finitely supported $f:\overline{\Lambda}_+\to\R$,
+\begin{equation}\label{eq:rpG}
+ \sum_{x,y\in\overline{\Lambda}_+}f(x)f(y)\,G(x-\theta y)\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use an increasing sequence of boxes invariant under $\theta$. For the plane $x_1-x_2=k$ one may take
+$x_1\in[k-L,k+L]$ and all other $x_a\in[-L,L]$, and the other planes are similar. It is enough to prove
+$\E[F\,\theta F]\ge0$ in such a box for every function $F$ of the spins in the closed half, where $\theta F$ is the same
+function of the reflected spins. Applying this to $F-\E F$, with $F=\sum f(x)\sigma_x$, gives \eqref{eq:rpG} in the box, and
+the limit is immediate.
+
+For a site plane or a diagonal plane, no edge of $\Z^d$ joins the two open sides, because a step changes $x_a$ or
+$x_a\pm x_b$ by at most one. Given the spins on the plane, the two open sides are therefore independent, and they are
+exchanged by $\theta$. Hence $\E[F\,\theta F]=\E\big[\E[F\mid\text{plane}]^2\big]\ge0$. For a bond plane write $X$ and $Y$ for
+the spins on the two sides, with $Y_i$ the reflection of $X_i$, and \phantomsection\label{n:i}let $i$ range over the sites adjacent to the plane.
+The Gibbs weight is proportional to
+\begin{equation}\label{eq:cross}
+ w(X)\,w(Y)\prod_i(1+tX_iY_i)=\sum_A t^{|A|}\,w(X)X_A\;w(Y)Y_A,\qquad X_A=\prod_{i\in A}X_i,
+\end{equation}
+with $t=\tanh\beta$, where $w$ contains the interaction inside one half and with the boundary. Each term contributes the
+square $t^{|A|}\big(\sum_X w(X)F(X)X_A\big)^2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:rp}]
+\phantomsection\label{n:blocks}Take a finite $\theta$-invariant set $\Lambda$ of sites, let $S$ be its set of sites on the plane and $\Lambda_1$ its part in
+$\Lambda_+$, containing the support of $f$. Order $\Lambda$ as $\Lambda_1,\theta\Lambda_1,S$. Then
+\[
+ G_\Lambda=\begin{pmatrix}C&B&R\\ B&C&R\\ R^{T}&R^{T}&Q\end{pmatrix},\qquad
+ C=G|_{\Lambda_1\times\Lambda_1},\quad B=(G(x-\theta y))_{x,y\in\Lambda_1},
+\]
+and $B=B^T$. \Cref{lem:rpG} says that $\begin{pmatrix}B&R\\R^T&Q\end{pmatrix}\succeq0$, so the Schur complement
+\phantomsection\label{n:schur}$\widetilde B=B-RQ^{-1}R^T$ is positive semidefinite. Put $\widetilde C=C-RQ^{-1}R^T$. The block of $G_\Lambda^{-1}$ on
+$\Lambda_1\cup\theta\Lambda_1$ is the inverse of the positive definite matrix
+$\begin{pmatrix}\widetilde C&\widetilde B\\ \widetilde B&\widetilde C\end{pmatrix}$. On the vectors $(f,\pm f)$ this matrix
+acts as $\widetilde C\pm\widetilde B$, so both of these are positive definite and the off-diagonal block of the inverse is
+\begin{equation}\label{eq:offdiag}
+ \tfrac12\Big[(\widetilde C+\widetilde B)^{-1}-(\widetilde C-\widetilde B)^{-1}\Big]\ \preceq\ 0,
+\end{equation}
+because $\widetilde C+\widetilde B\succeq\widetilde C-\widetilde B\succ0$ and inversion reverses the order. This is
+\eqref{eq:rp} with $G_\Lambda^{-1}$ in place of $D$. If $S$ is empty the same argument applies without $R$ and $Q$. Let
+$\Lambda$ increase to $\Z^d$ and use \cref{lem:limit}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:moments}]
+(i) Apply \eqref{eq:rp} with the plane $x_1=\frac12$ to sites $(m+1,u)$ and $(n+1,u')$, $m,n\ge0$. The reflection of the
+second site is $(-n,u')$, so the kernel
+\begin{equation}\label{eq:form}
+ \big((m,u),(n,u')\big)\mapsto K(m+n+1,u-u')
+\end{equation}
+is positive semidefinite. With the plane $x_1=0$ the same sites give that $K(m+n+2,u-u')$ is positive semidefinite. \phantomsection\label{n:hilb}Let
+$\mathcal H$ be the Hilbert space obtained from the finitely supported functions $a(m,u)$ with the form \eqref{eq:form}.
+\phantomsection\label{n:shift}The shift $\tau:\delta_{(m,u)}\mapsto\delta_{(m+1,u)}$ is symmetric and $\langle a,\tau a\rangle\ge0$. Since
+$|D|\le D(0)$, the numbers $|\langle a,\tau^j a\rangle|$ are bounded uniformly in $j$ for fixed $a$, and repeated use of
+$\|\tau^{j}a\|^2=\langle a,\tau^{2j}a\rangle\le\|a\|\,\|\tau^{2j}a\|$ gives $\|\tau a\|\le\|a\|$. So $\tau$ is well
+defined on $\mathcal H$ with $0\le\tau\le1$, and it commutes with \phantomsection\label{n:transl}the unitary translations $U_u$ in the transverse
+directions. The spectral theorem for $\tau$ and the $U_u$ gives a finite positive measure $\rho$ on $[0,1]\times\T^{d-1}$
+with $K(n,u)=\langle\delta_{(0,0)},\tau^{n-1}U_u\delta_{(0,0)}\rangle=\int\lambda^{n-1}e^{ik\cdot u}\,d\rho$, which is
+\eqref{eq:moments}. The other assertions of (i) follow from it.
+
+(ii) Use the plane $x_1=x_2$, whose reflection exchanges the first two coordinates. For the sites $(m,0,w)$ and
+$(n,0,w')$, with $m,n\ge1$ and $w,w'\in\Z^{d-2}$, the difference in \eqref{eq:rp} is $(m,-n,w-w')$. By the symmetry of $D$
+the kernel
+\begin{equation}\label{eq:quad}
+ \big((m,w),(n,w')\big)\mapsto K(m,n,w-w')\qquad(m,n\ge1)
+\end{equation}
+is positive semidefinite, and $w=w'=0$ gives the last claim. Now take the sites $(i+1,-i,0)$ and $(j+1,-j,0)$ with
+$i,j\ge0$: the difference is $(i+j+1)(e_1-e_2)$. The sites $(i+1,-i-1,0)$ and $(j+1,-j-1,0)$ give $(i+j+2)(e_1-e_2)$.
+Hence, for $s_j=K((j+1)(e_1+e_2))$, the matrices $(s_{i+j})_{i,j\ge0}$ and $(s_{i+j+1})_{i,j\ge0}$ are positive semidefinite
+and $s$ is bounded, and the argument in (i) without transverse directions applies.
+\end{proof}
+
+\section{The sum over the axes}\label{sec:sum}
+
+\begin{proof}[Proof of \eqref{eq:sum}]
+\phantomsection\label{n:norm}Let $|x|=\sum_a|x_a|$, \phantomsection\label{n:support}let $j(x)$ be the number of nonzero coordinates of $x$, and fix $0<z<1$.
+If $\varphi$ is a summable positive definite function on $\Z^m$ and $\psi$ is a bounded positive definite function, then
+$\sum_x\varphi(x)\psi(x)\ge0$: by Schur's product theorem the average of $\varphi(x-y)\psi(x-y)$ over $x,y$ in a
+large box, normalized by the volume, is nonnegative and converges to this sum. The function $z^{|x|}$ is a product of
+the positive definite functions $z^{|x_a|}$, and $D$ is positive definite by \eqref{eq:D}. Hence
+\begin{equation}\label{eq:F}
+ F(z)=\sum_{x\in\Z^d}z^{|x|}D(x)\ge0 .
+\end{equation}
+
+We next show that
+\begin{equation}\label{eq:offaxis}
+ \sum_{x:\,j(x)\ge2}z^{|x|}K(x)\ \ge\ 0 .
+\end{equation}
+Let $d\ge2$ and $0\le\lambda\le1$. The function on $\Z$ equal to $1$ at $0$ and to $\lambda z^{|n|}$ at $n\ne0$ is
+positive definite, being $(1-\lambda)\delta_0+\lambda z^{|n|}$. Multiply the kernel \eqref{eq:quad} by $z^{m+n}$ and by the
+product of these functions over the $d-2$ coordinates of $w-w'$, average over $w,w'$ in a large box as above, and sum over
+$m,n\ge1$. All sums converge absolutely. By the symmetry of $K$ under changes of sign of the first two coordinates,
+\begin{equation}\label{eq:pair}
+ \sum_{x:\,x_1x_2\ne0}z^{|x|}\lambda^{j(x)-2}K(x)\ \ge\ 0,
+\end{equation}
+and the same holds for every pair of coordinates. Summing over the pairs, a site $x$ with $j=j(x)\ge2$ is
+counted $\binom j2$ times. Integrate the result against $2(1-\lambda)\,d\lambda$ on $[0,1]$. Since
+\begin{equation}\label{eq:weights}
+ \binom j2\int_0^1 2(1-\lambda)\lambda^{j-2}\,d\lambda=\binom j2\cdot\frac{2}{j(j-1)}=1\qquad(j\ge2),
+\end{equation}
+every site off the axes receives weight one, and \eqref{eq:offaxis} follows.
+
+The sites with $j(x)=1$ are $\pm ne_a$. Adding \eqref{eq:F} and \eqref{eq:offaxis} we obtain, for $d\ge1$,
+\begin{equation}\label{eq:identity}
+ D(0)-2d\sum_{n\ge1}z^nK(ne_1)=F(z)+\sum_{x:\,j(x)\ge2}z^{|x|}K(x)\ \ge\ 0 .
+\end{equation}
+By \cref{thm:moments} the terms $K(ne_1)$ are nonnegative. Let $z\uparrow1$ and use monotone convergence.
+\end{proof}
+
+\section{Strict inequality}\label{sec:strict}
+
+\phantomsection\label{n:haar}Let $dk$ be the uniform probability measure on $\T^d$ and
+\begin{equation}\label{eq:Ek}
+ \mathcal E(k)=\sum_{a=1}^d(1-\cos k_a).
+\end{equation}
+
+\begin{lemma}\label{lem:density}
+Let $\mu$ be the plus state, $d\ge1$ and $\beta>0$. There is an integrable $g:\T^d\to[0,\infty)$ such that
+\begin{equation}\label{eq:density}
+ G(x)=\int_{\T^d}e^{ik\cdot x}g(k)\,dk .
+\end{equation}
+If $\beta\le\beta_c$, then $g(k)\le\dfrac1{2\beta\,\mathcal E(k)}$ for almost every $k$.
+\end{lemma}
+\begin{proof}
+If $\beta\ne\beta_c$ then $\sum_x|G(x)|<\infty$, and $g$ is the continuous function $\sum_xG(x)e^{-ik\cdot x}$, which is
+nonnegative because $G$ is positive definite. For $\beta<\beta_c$ the summability is due to Aizenman, Barsky and
+Fern\'andez~\cite{ABF87}, and for $\beta>\beta_c$ to Duminil-Copin, Goswami and Raoufi~\cite{DCGR20}. In one dimension
+$\beta_c=\infty$ and $G(x)=t^{|x|}$, so that $g(k)=\dfrac{1-t^2}{(1-t)^2+2t\,\mathcal E(k)}\le\dfrac{1-t^2}{2t\,\mathcal E(k)}=\dfrac1{\sinh(2\beta)\,\mathcal E(k)}<\dfrac1{2\beta\,\mathcal E(k)}$.
+
+Let $d\ge2$ and $\beta<\beta_c$. On an even torus $\T_L$ the infrared bound~\cite{FSS76} reads
+$\widehat G_L(k)\le(2\beta\mathcal E(k))^{-1}$ for $k\ne0$. Let $Q$ be a trigonometric polynomial and $P=(e^{ik_1}-1)Q$. Then
+$P(0)=0$, and since the Gibbs state in infinite volume is unique,
+\[
+ \int|P|^2g\,dk=\lim_{L\to\infty}\frac1{|\T_L|}\sum_{k\ne0}|P(k)|^2\,\widehat G_L(k)\le\int\frac{|P|^2}{2\beta\mathcal E}\,dk .
+\]
+The integrand on the right is bounded because $|e^{ik_1}-1|^2\le2\mathcal E(k)$. As $Q$ is arbitrary, the bound for $g$
+follows.
+
+Let $d\ge2$ and $\beta=\beta_c$. The spontaneous magnetization vanishes, by Yang~\cite{Yang52} for $d=2$ and Aizenman,
+Duminil-Copin and Sidoravicius~\cite{ADCS15} for $d\ge3$. Hence the Gibbs state is unique \cite[Chapter~3]{FV17} and equals
+the free state, whose two-point function is the limit of those at $\beta\uparrow\beta_c$, since it is a supremum over
+$\beta<\beta_c$ and over boxes that can be taken in either order. \phantomsection\label{n:spectral}By Herglotz's theorem $G$ is the Fourier
+transform of a positive measure $\nu$ on $\T^d$, and for continuous $\varphi\ge0$ vanishing near $0$ the bound already
+proved gives $\int\varphi\,d\nu\le\int\varphi\,(2\beta_c\mathcal E)^{-1}dk$. So $\nu$ is $g\,dk$ plus a possible atom at $0$,
+with $g$ as claimed. The mass of the atom is the limit of the averages of $G$ over large boxes. The plus state is extremal,
+so $G(x)\to0$ as $|x|\to\infty$, and there is no atom.
+\end{proof}
+
+\begin{lemma}\label{lem:complete}
+In the plus state the linear span of $\{v_x\}$ is dense in $H$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:density}, $\bar\sigma_x\mapsto e^{ik\cdot x}$ extends to a unitary map of the complexification of $H$ onto
+$L^2(g\,dk)$. \phantomsection\label{n:h0}Let $h_0$ be the image of $v_0$. By \eqref{eq:dual} the function $h_0g$, which is integrable, has the
+Fourier coefficients of the constant $1$. So $g>0$ almost everywhere, $h_0=1/g$ and $\int g^{-1}dk=D(0)<\infty$. If
+$h\in L^2(g\,dk)$ is orthogonal to the images $e^{ik\cdot x}/g$ of all $v_x$, then all Fourier coefficients of $h$ vanish.
+Here $h$ is integrable, since $\int|h|\,dk\le(\int|h|^2g\,dk)^{1/2}(\int g^{-1}dk)^{1/2}$. Hence $h=0$.
+\end{proof}
+
+\begin{proof}[Proof that $q<1/(2d)$ in the plus state]
+By \eqref{eq:sum} and $K(ne_1)\ge0$ we have $q\le1/(2d)$. Suppose that equality holds.
+
+\emph{The support of $D$.} By \eqref{eq:sum}, $K(ne_1)=0$ for $n\ge2$, so $K(n,u)=0$ for all $n\ge2$ and all $u$ by
+\cref{thm:moments}(i). By symmetry $D(x)=0$ whenever some $|x_a|\ge2$, and all sums in \cref{sec:sum} are finite. As
+$z\uparrow1$ the left side of \eqref{eq:identity} tends to $0$, so the sum in \eqref{eq:offaxis} also tends to $0$. That sum
+is the integral over $\lambda$, against a positive weight, of the sum over pairs of the nonnegative quantities in
+\eqref{eq:pair}. At $z=1$ these are polynomials in $\lambda$, so they vanish for every $\lambda\in[0,1]$. If $d\ge2$, then at $\lambda=0$ this
+gives $4K(e_1+e_2)=0$. By \eqref{eq:quad} with $m=n=1$, $|K(1,1,w)|\le K(1,1,0)=0$ for all $w$. Therefore $D$ vanishes
+except at the origin and its nearest neighbours.
+
+\emph{A harmonic function.} The vector $v_x-D(0)\big(\bar\sigma_x-\frac1{2d}\sum_{y\sim x}\bar\sigma_y\big)$ is orthogonal
+to every $v_y$, by \eqref{eq:dual}, \eqref{eq:D} and the form of $D$. By \cref{lem:complete},
+\begin{equation}\label{eq:local}
+ v_x=D(0)\Big(\bar\sigma_x-\frac1{2d}\sum_{y\sim x}\bar\sigma_y\Big).
+\end{equation}
+\phantomsection\label{n:plane}Let $\theta$ be the reflection in the plane $\Pi=\{x_1=0\}$ and let $x_1\ge1$. By \eqref{eq:local}, $v_x$ is a
+function of spins in the closed half-space $x_1\ge0$. \phantomsection\label{n:A}Let $A$ be a bounded function of finitely many spins in $\Pi$. In a
+finite box symmetric in $\Pi$, conditional independence and the Cauchy--Schwarz inequality give
+$(\E[v_xA])^2\le\E[A^2]\,\E[v_x\,\theta v_x]$. This passes to the limit, where
+$\E[v_x\,\theta v_x]=D(x-\theta x)=D(2x_1e_1)=0$. So $\E[v_x\mid\sigma_\Pi]=0$, \phantomsection\label{n:h}and
+\[
+ h(x)=\E[\sigma_x\mid\sigma_\Pi]\qquad(x_1\ge0)
+\]
+satisfies $h(x)=\frac1{2d}\sum_{y\sim x}h(y)$ for $x_1\ge1$, with $h(x)=\sigma_x$ on $\Pi$, almost surely.
+
+\emph{The contradiction.} Let simple random walk start at $e_1$. Its first coordinate is recurrent, so it hits $\Pi$ with
+probability one, \phantomsection\label{n:p}at a random site with law $p$. As $h$ is bounded, optional stopping gives
+$h(e_1)=\sum_{y\in\Pi}p(y)\sigma_y$. On the other hand \eqref{eq:cond} gives $|h(e_1)|\le\tanh(2d\beta)<1$. \phantomsection\label{n:Pi0}Choose a finite
+set $\Pi_0\subset\Pi$ with $2p(\Pi\setminus\Pi_0)<1-\tanh(2d\beta)$. By \eqref{eq:cond} the event that $\sigma_y=1$ for all
+$y\in\Pi_0$ has positive probability, and on it
+$h(e_1)\ge1-2p(\Pi\setminus\Pi_0)>\tanh(2d\beta)$. This is a contradiction.
+\end{proof}
+
+\section{A lower bound for a nearest neighbour}\label{sec:bond}
+
+\begin{proposition}\label{prop:bond}
+In the free state, for every $d\ge1$ and $\beta>0$, \phantomsection\label{n:t}with $t=\tanh\beta$ \phantomsection\label{n:gam}and $\gamma=G(e_1)$,
+\begin{equation}\label{eq:bond}
+ K(e_1)\ \ge\ \frac{t}{1+t^2-2t\gamma},\qquad\text{and therefore}\qquad q\ \ge\ \frac{t\,c}{1+t^2-2t\gamma}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take a finite box symmetric in the plane $x_1=\frac12$ with the free boundary condition. Use the notation of
+\eqref{eq:cross}, where now $X$ is the side containing $0$, \phantomsection\label{n:m}and let $m$ be the probability measure on one side
+proportional to $w$. It is invariant under $X\mapsto-X$. \phantomsection\label{n:X0}Write $X_0=\sigma_0$ and $Y_0=\sigma_{e_1}$, and
+\phantomsection\label{n:Zp}$Z'=\sum_{|A|\text{ even}}t^{|A|}m(X_A)^2$. \phantomsection\label{n:Lam1b}For $f$ supported on a finite set $\Lambda_1\ni0$ of sites on this side let
+$F=\sum_xf(x)X_x$, and define $C$ and $B$ on $\Lambda_1$ as in the proof of \cref{thm:rp}, with the two-point function of
+the box. \phantomsection\label{n:delta}Let $\delta$ be the unit vector at $0$. Then
+\[
+ f^TBf=\frac1{Z'}\sum_{|A|\text{ odd}}t^{|A|}m(FX_A)^2,\qquad
+ f^TC\delta=\frac1{Z'}\sum_{|A|\text{ even}}t^{|A|}m(FX_{A\triangle\{0\}})\,m(X_A).
+\]
+\phantomsection\label{n:pi}Let $\pi$ be the part of $Z'$ coming from sets $A\ni0$, divided by $Z'$. The map $A\mapsto A\triangle\{0\}$
+exchanges even and odd sets and changes $|A|$ by $+1$ if $0\notin A$ and by $-1$ if $0\in A$. The Cauchy--Schwarz
+inequality gives
+\begin{equation}\label{eq:CS}
+ (f^TC\delta)^2\le\kappa\,f^TBf,\qquad \kappa=\frac{1-\pi}{t}+\pi t .
+\end{equation}
+Similarly $\gamma=\E[X_0Y_0]=(1-\pi)t+\pi/t$, where $\gamma$ is computed in the box. Adding the two formulas,
+\begin{equation}\label{eq:kappa}
+ \kappa=t+\frac1t-\gamma .
+\end{equation}
+
+\phantomsection\label{n:Tmat}Let $T=C^{-1/2}BC^{-1/2}$, $a=C^{1/2}\delta$ and $b=C^{-1/2}\delta$. Then $0\preceq T\prec1$,
+$a\cdot b=1$ and $a^TTa=B_{00}=\gamma$. With $f=C^{-1/2}h$, \eqref{eq:CS} reads $(a\cdot h)^2\le\kappa\,h^TTh$ for all $h$.
+Hence $a$ lies in the range of $T$ and $a^TT^{-1}a\le\kappa$, with $T^{-1}$ taken on the range of $T$. By
+\eqref{eq:offdiag} the entry of the inverse two-point matrix on $\Lambda_1\cup\theta\Lambda_1$ between $0$ and $e_1$ is
+$-b^TMb$ \phantomsection\label{n:M}with $M=T(1-T^2)^{-1}$. On the range of $T$ we have $M^{-1}=T^{-1}-T$, so
+\[
+ 1=(a\cdot b)^2\le(b^TMb)\,\big(a^TT^{-1}a-a^TTa\big)\le(b^TMb)(\kappa-\gamma).
+\]
+Thus $b^TMb\ge(\kappa-\gamma)^{-1}$. Let the box increase to $\Z^d$ with $\Lambda_1$ fixed, then let $\Lambda_1$ increase
+and use \cref{lem:limit}. This proves the first inequality in \eqref{eq:bond}. The second follows from \eqref{eq:D0}.
+\end{proof}
+
+In one dimension $G(x)=t^{|x|}$ and $D$ is the inverse covariance of a stationary Markov chain, with
+$K(e_1)=t/(1-t^2)$. Since $\gamma=t$, the first inequality in \eqref{eq:bond} is an equality.
+
+\section{The critical point}\label{sec:crit}
+
+At $\beta\le\beta_c$ the free and the plus state coincide, so \cref{thm:sum,prop:bond} both apply. \phantomsection\label{n:Cos}Put
+\begin{equation}\label{eq:W}
+ \Gamma(k)=\frac1d\sum_{a=1}^d\cos k_a,\qquad W_d=\int_{\T^d}\frac{dk}{1-\Gamma(k)} ,
+\end{equation}
+so that $\mathcal E=d(1-\Gamma)$. Integrating the bound in \cref{lem:density} at $\beta_c$ gives $2d\beta_c\le W_d$ for
+$d\ge3$. In the other direction $\tanh\beta_c\ge1/(2d-1)$, because $G(x)$ is at most the sum of $t^{|\omega|}$ over
+self-avoiding walks $\omega$ from $0$ to $x$, of which at most $2d(2d-1)^{n-1}$ have length $n$ \cite{Fisher67}. We
+shall also use $\E[\sigma_0S_0]=\E[S_0\tanh(\beta S_0)]=2d\gamma$, from \eqref{eq:cond}.
+
+\begin{proof}[Proof of \cref{thm:crit} for $d=3$]
+The upper bound is \cref{thm:sum}. For the lower bound, Watson's evaluation~\cite{Watson39} gives $W_3=1.51638\ldots$, so
+$W_3<W^*$ \phantomsection\label{n:Wstar}with $W^*=1.5164$, and $\beta_c\le W_3/6<0.2528$. Therefore $\frac15\le t<\frac14$. Let
+$r=21/5$. By \cref{lem:density},
+\begin{equation}\label{eq:test}
+ \E\Big[\Big(\sigma_0+\frac r6S_0\Big)^2\Big]=\int(1+r\Gamma)^2g\,dk\le\frac1{6\beta_c}\int\frac{(1+r\Gamma)^2}{1-\Gamma}\,dk
+ <\frac J{\beta_c},\qquad J=\frac{W^*+(2r+r^2)(W^*-1)}6 .
+\end{equation}
+The integral was computed from $\int\Gamma\,dk=0$. \phantomsection\label{n:s}Let $s=|S_0|\in\{0,2,4,6\}$ and $\tau_s=\tanh(\beta_cs)$. Since
+$6\gamma=\E[s\tau_s]$, \eqref{eq:test} says that
+\[
+ \E[\mathsf A_s]<0,\qquad \mathsf A_s=1+\tfrac75\,s\tau_s+\tfrac{49}{100}\,s^2-\tfrac J{\beta_c}.
+\]
+By \eqref{eq:bond}, $q>1/8$ will follow from
+\[
+ \E[\mathsf B_s]>0,\qquad \mathsf B_s=1-\tau_s^2-\frac1{8t}\Big(1+t^2-\frac{t\,s\tau_s}3\Big).
+\]
+It is enough that $\mathsf B_s+\frac1{40}\mathsf A_s>0$ for $s=0,2,4,6$. \phantomsection\label{n:artanh}As $\beta_c=\artanh t\ge t+t^3/3$, this sum is at
+least
+\begin{equation}\label{eq:cert}
+ 1-\tau_s^2-\frac1{8t}\Big(1+t^2-\frac{t\,s\tau_s}3\Big)
+ +\frac1{40}\Big(1+\frac75s\tau_s+\frac{49}{100}s^2-\frac J{t+t^3/3}\Big),\qquad
+ \tau_s=\frac{(1+t)^s-(1-t)^s}{(1+t)^s+(1-t)^s},
+\end{equation}
+a rational function of $t$ with rational coefficients. It is positive for $t\in[\frac15,\frac14]$ and each of the four values
+of $s$: after the substitution $t=(\frac15+\frac14x)/(1+x)$, $x\ge0$, and multiplication by powers of $1+x$, its numerator
+and denominator are polynomials in $x$ all of whose coefficients are positive. This is checked in exact arithmetic by the
+program \texttt{certificate.py}. On a grid of $26$ equally spaced points of the interval the smallest values for $s=0,2,4,6$
+are $0.067$, $0.027$, $0.019$ and $0.190$, rounded down.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:crit} for $d\to\infty$]
+Let $d\ge5$ and $\beta=\beta_c(d)$. The numbers $W_d$ are bounded, and so are $W_d'=\int(1-\Gamma)^{-2}dk$: for $d\ge6$,
+\phantomsection\label{n:loo}$\Gamma$ is the average of its $d$ analogues in $d-1$ of the variables, so $W_d\le W_{d-1}$ and
+$W'_d\le W'_{d-1}$ by convexity, and $W_5'<\infty$. Hence $2d\beta\le W_d$ is bounded, $t\to0$, and by
+\cref{lem:density}
+\[
+ \gamma=\int\Gamma g\,dk\le\frac1{2d\beta}\int\frac{|\Gamma|}{1-\Gamma}\,dk
+ \le\frac1{2d\beta}\Big(\int\Gamma^2dk\Big)^{1/2}(W'_d)^{1/2}=\frac{(W_d')^{1/2}}{2d\beta\,(2d)^{1/2}}\longrightarrow0,
+\]
+where we used $2d\beta\ge2dt\ge1$. Since $\tanh^2y\le y\tanh y$,
+\[
+ c=1-\E\tanh^2(\beta S_0)\ge1-\beta\,\E[S_0\tanh(\beta S_0)]=1-2d\beta\gamma\longrightarrow1 .
+\]
+Now \eqref{eq:bond} and $2dt\ge2d/(2d-1)$ give $\liminf2d\,q\ge1$, and $2d\,q<1$ by \cref{thm:sum}.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Is $K(x)\ge0$ for every $x\ne0$? \Cref{thm:rp} gives the sign only where $x$ is the difference of a site and its
+mirror image, and bounds $|K|$ elsewhere.
+\item For $d\ge2$, is $K(ne_1)>0$ for every $n$? By \eqref{eq:moments}, if one of these numbers with $n\ge2$ vanishes then
+all of them do, and $D$ is supported in $\{-1,0,1\}^d$. This happens for $d=1$. The proof in \cref{sec:strict} excludes only
+the nearest-neighbour case.
+\item Does $K$ satisfy an analogue of the Messager--Miracle-Sol\'e inequalities~\cite{MMS77}, that is, does $K$ decrease
+when a site is moved away from the origin across a reflection plane?
+\item Does the sum of $K$ over all $x\ne0$, with the regularization $z^{|x|}$ of \cref{sec:sum}, stay above a fixed
+multiple of $D(0)$ at $\beta_c$? Such a bound would quantify how much of the prediction comes from the axes.
+\item Determine the decay of $K(ne_1)$ at $\beta_c(3)$. If $G(x)$ decays like $|x|^{-1-\eta}$ in a sufficiently regular sense,
+then $K(ne_1)$ should decay like $n^{-5+\eta}$. Monotonicity in $n$ reduces pointwise bounds to averaged ones.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The program \texttt{certificate.py} verifies the positivity of \eqref{eq:cert} in exact rational arithmetic, and
+\texttt{finite\_boxes.py} evaluates both sides of \eqref{eq:rp} and \eqref{eq:bond} in small boxes; the second is an
+illustration and is not used in the proofs. The source files and the compiled paper are at
+\url{https://github.com/yspennstate/ising-inverse-two-point-reflection-positivity}.
+The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}; its research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}
+and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project and its goals and directed the work of the AI systems. The infrared bound is due to Fr\"ohlich, Simon and
+Spencer~\cite{FSS76}, the use of reflection positivity for lattice spin systems to them and to Fr\"ohlich, Israel, Lieb and
+Simon~\cite{FILS78}, and the moment representations of the two-point function to the works cited in \cref{sec:earlier}.
+The statements on the inverse two-point function were developed with AI systems connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the
+Brain framework~\cite{BrainFramework}, which kept the
+arguments and calculations so that each agent started from the work of the agents before it. Three OpenAI Codex lead agents, dividing the work into about three hundred
+subtasks, proved the reflection
+inequality for $-D$ on the cubic lattice, the upper bound $q<1/6$ there and the inequality of \cref{prop:bond}. Claude
+(model Claude Opus 5.5, Anthropic) extended these to all dimensions and to the moment representations, replaced a
+non-classical input of the lower bound at $\beta_c$ by the infrared bound, proved the limit $d\to\infty$, and wrote the
+text and the two programs. A second Claude agent checked the statements and proofs line by line as a referee. Two Gemini
+agents (Google) refereed the final text, recomputed the certificate \eqref{eq:cert} in exact rational arithmetic and checked
+the citations. A Codex agent and a third Claude agent checked the proof of the convolution identity of \cref{sec:intro}
+and the states in which it holds. About ten agents took part, from 19 to
+21 December 2026. The programs \texttt{certificate.py} and \texttt{finite\_boxes.py} are in the paper's repository. No proof assistant was used. The author directed the work and is responsible for the content of the paper and
+for decisions concerning its dissemination; the author stands behind every mathematical claim and citation and is
+responsible for any remaining error.
+
+\begin{thebibliography}{99}
+\bibitem{ABF87} M.~Aizenman, D.~J.~Barsky and R.~Fern\'andez, The phase transition in a general class of Ising-type models
+is sharp, \emph{J. Statist. Phys.} \textbf{47} (1987), 343--374. \url{https://doi.org/10.1007/BF01007515}
+\bibitem{ADC21} M.~Aizenman and H.~Duminil-Copin, Marginal triviality of the scaling limits of critical 4D Ising and
+$\phi^4_4$ models, \emph{Ann. of Math.} \textbf{194} (2021), 163--235. \url{https://arxiv.org/abs/1912.07973}
+\bibitem{ADCS15} M.~Aizenman, H.~Duminil-Copin and V.~Sidoravicius, Random currents and continuity of Ising model's
+spontaneous magnetization, \emph{Comm. Math. Phys.} \textbf{334} (2015), 719--742. \url{https://arxiv.org/abs/1311.1937}
+\bibitem{CIV03} M.~Campanino, D.~Ioffe and Y.~Velenik, Ornstein--Zernike theory for finite range Ising models above $T_c$,
+\emph{Probab. Theory Related Fields} \textbf{125} (2003), 305--349. \url{https://arxiv.org/abs/math/0111274}
+\bibitem{DCGR20} H.~Duminil-Copin, S.~Goswami and A.~Raoufi, Exponential decay of truncated correlations for the Ising model
+in any dimension for all but the critical temperature, \emph{Comm. Math. Phys.} \textbf{374} (2020), 891--921.
+\url{https://arxiv.org/abs/1808.00439}
+\bibitem{Fisher67} M.~E.~Fisher, Critical temperatures of anisotropic Ising lattices. II. General upper bounds,
+\emph{Phys. Rev.} \textbf{162} (1967), 480--485. \url{https://doi.org/10.1103/PhysRev.162.480}
+\bibitem{FV17} S.~Friedli and Y.~Velenik, \emph{Statistical Mechanics of Lattice Systems: A Concrete Mathematical
+Introduction}, Cambridge University Press, 2017. \url{https://doi.org/10.1017/9781316882603}
+\bibitem{FILS78} J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon, Phase transitions and reflection positivity. I. General
+theory and long range lattice models, \emph{Comm. Math. Phys.} \textbf{62} (1978), 1--34.
+\url{https://doi.org/10.1007/BF01940327}
+\bibitem{FSS76} J.~Fr\"ohlich, B.~Simon and T.~Spencer, Infrared bounds, phase transitions and continuous symmetry breaking,
+\emph{Comm. Math. Phys.} \textbf{50} (1976), 79--95. \url{https://doi.org/10.1007/BF01608557}
+\bibitem{MMS77} A.~Messager and S.~Miracle-Sol\'e, Correlation functions and boundary conditions in the Ising ferromagnet,
+\emph{J. Statist. Phys.} \textbf{17} (1977), 245--262. \url{https://doi.org/10.1007/BF01040105}
+\bibitem{OZ14} L.~S.~Ornstein and F.~Zernike, Accidental deviations of density and opalescence at the critical point of a
+single substance, \emph{Proc. Akad. Sci. Amsterdam} \textbf{17} (1914), 793--806.
+\bibitem{OS73} K.~Osterwalder and R.~Schrader, Axioms for Euclidean Green's functions, \emph{Comm. Math. Phys.} \textbf{31}
+(1973), 83--112. \url{https://doi.org/10.1007/BF01645738}
+\bibitem{Qiu26b} Z.~Qiu, Universal rotational invariance of two-point functions in cubic lattice models: Ising, Potts and
+$O(N)$, preprint, 2026. \url{https://arxiv.org/abs/2611.35889}
+\bibitem{SSV12} R.~L.~Schilling, R.~Song and Z.~Vondra\v{c}ek, \emph{Bernstein Functions: Theory and Applications}, 2nd ed.,
+De Gruyter, 2012. \url{https://doi.org/10.1515/9783110269338}
+\bibitem{Watson39} G.~N.~Watson, Three triple integrals, \emph{Quart. J. Math.} \textbf{10} (1939), 266--276.
+\url{https://doi.org/10.1093/qmath/os-10.1.266}
+\bibitem{Yang52} C.~N.~Yang, The spontaneous magnetization of a two-dimensional Ising model, \emph{Phys. Rev.} \textbf{85}
+(1952), 808--816. \url{https://doi.org/10.1103/PhysRev.85.808}
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{longtable}{@{}L{.16\textwidth}@{\hspace{1.2em}}L{.38\textwidth}@{\hspace{1.2em}}L{.12\textwidth}@{\hspace{1.2em}}L{.19\textwidth}@{}}
+\toprule Symbol & Meaning & Section & Defined\\ \midrule\endfirsthead
+\toprule Symbol & Meaning & Section & Defined\\ \midrule\endhead
+\bottomrule\endfoot
+$d$, $\Z^d$, $\sigma_x$, $x\sim y$ & dimension, lattice, spin at $x$, nearest neighbours & \mbox{\cref{sec:intro}} & \mbox{\hyperref[n:model]{p.~\pageref*{n:model}}}\\
+$\beta$; $\beta_c=\beta_c(d)$ & inverse temperature; its critical value & \mbox{\cref{sec:intro}} & \mbox{\hyperref[n:betac]{p.~\pageref*{n:betac}}}\\
+$\mu$, $\E$ & free or plus state, its expectation & \mbox{\cref{sec:inverse}} & \mbox{\hyperref[n:states]{p.~\pageref*{n:states}}}\\
+$G(x)$ & truncated two-point function & \mbox{\cref{sec:intro}} & (\ref*{eq:G}), \mbox{\hyperref[eq:G]{p.~\pageref*{eq:G}}}\\
+$G_\Lambda$ & matrix of $G$ on a finite set $\Lambda$ & \mbox{\cref{sec:inverse}} & \nameCref{lem:limit}~\ref*{lem:limit}, \mbox{\hyperref[lem:limit]{p.~\pageref*{lem:limit}}}\\
+$D(x)$ & inverse of the two-point function & \mbox{\cref{sec:inverse}} & (\ref*{eq:D}), \mbox{\hyperref[eq:D]{p.~\pageref*{eq:D}}}\\
+$K(x)$ & $-D(x)$ for $x\ne0$ & \mbox{\cref{sec:intro}} & (\ref*{eq:K}), \mbox{\hyperref[eq:K]{p.~\pageref*{eq:K}}}\\
+$\theta$ & reflection in a bond, site or diagonal plane & \mbox{\cref{sec:results}} & \mbox{\hyperref[n:theta]{p.~\pageref*{n:theta}}}\\
+$\Lambda_+$ & open side of the plane & \mbox{\cref{sec:results}} & \mbox{\hyperref[n:side]{p.~\pageref*{n:side}}}\\
+$\overline\Lambda_+$ & $\Lambda_+$ together with the plane & \mbox{\cref{sec:rp}} & \nameCref{lem:rpG}~\ref*{lem:rpG}, \mbox{\hyperref[lem:rpG]{p.~\pageref*{lem:rpG}}}\\
+$e_1,\dots,e_d$, $(n,u)$ & coordinate vectors; first and remaining coordinates & \mbox{\cref{sec:results}} & \mbox{\hyperref[n:coords]{p.~\pageref*{n:coords}}}\\
+$\T$, $k$ & $\R/2\pi\Z$; point of $\T^{d-1}$ or $\T^d$ & \mbox{\cref{sec:results}} & \mbox{\hyperref[n:torus]{p.~\pageref*{n:torus}}}\\
+$\rho$, $\lambda$ in (\ref*{eq:moments}) & measure representing $K$, its first variable & \mbox{\cref{sec:results}} & (\ref*{eq:moments}), \mbox{\hyperref[eq:moments]{p.~\pageref*{eq:moments}}}\\
+$q$ & $K(e_1)/D(0)$, coefficient of a nearest neighbour & \mbox{\cref{sec:results}} & \mbox{\hyperref[n:q]{p.~\pageref*{n:q}}}\\
+$S_x$ & sum of the spins at the neighbours of $x$ & \mbox{\cref{sec:inverse}} & (\ref*{eq:cond}), \mbox{\hyperref[eq:cond]{p.~\pageref*{eq:cond}}}\\
+$\bar\sigma_x$, $H$, $\langle\cdot,\cdot\rangle$, $\|\cdot\|$ & centred spin, closed span of the centred spins, its inner
+product and norm & \mbox{\cref{sec:inverse}} & \mbox{\hyperref[n:bars]{p.~\pageref*{n:bars}}}\\
+$c$ & lower bound for the conditional variance of one spin, equal to $\E\,\sech^2(\beta S_0)$ & \mbox{\cref{sec:inverse}} & (\ref*{eq:c}), \mbox{\hyperref[eq:c]{p.~\pageref*{eq:c}}}\\
+$v_x$ & dual vector of $\bar\sigma_x$ in $H$ & \mbox{\cref{sec:inverse}} & (\ref*{eq:dual}), \mbox{\hyperref[eq:dual]{p.~\pageref*{eq:dual}}}\\
+$P_\Lambda$ & projection onto the span of $\bar\sigma_z$, $z\in\Lambda$ & \mbox{\cref{sec:inverse}} & \mbox{\hyperref[n:proj]{p.~\pageref*{n:proj}}}\\
+$X$, $Y$, $X_A$, $w(X)$ & spins on two sides of a bond plane, products of them, weight of one side & \mbox{\cref{sec:rp}} &
+(\ref*{eq:cross}), \mbox{\hyperref[eq:cross]{p.~\pageref*{eq:cross}}}\\
+$i$ & site adjacent to the plane & \mbox{\cref{sec:rp}} & \mbox{\hyperref[n:i]{p.~\pageref*{n:i}}}\\
+$S$, $\Lambda_1$ & sites of $\Lambda$ on the plane, and in $\Lambda_+$ & \mbox{\cref{sec:rp}} & \mbox{\hyperref[n:blocks]{p.~\pageref*{n:blocks}}}\\
+$B$, $C$, $R$, $Q$ & blocks of $G_\Lambda$ & \mbox{\cref{sec:rp}} & \mbox{\hyperref[n:blocks]{p.~\pageref*{n:blocks}}}\\
+$\widetilde B$, $\widetilde C$ & Schur complements of the blocks & \mbox{\cref{sec:rp}} & \mbox{\hyperref[n:schur]{p.~\pageref*{n:schur}}}\\
+$\mathcal H$ & Hilbert space of the form (\ref*{eq:form}) & \mbox{\cref{sec:rp}} & \mbox{\hyperref[n:hilb]{p.~\pageref*{n:hilb}}}\\
+$\tau$ & shift in the first coordinate & \mbox{\cref{sec:rp}} & \mbox{\hyperref[n:shift]{p.~\pageref*{n:shift}}}\\
+$U_u$ & translations in the transverse directions & \mbox{\cref{sec:rp}} & \mbox{\hyperref[n:transl]{p.~\pageref*{n:transl}}}\\
+$|x|$ & sum of the absolute values of the coordinates of a site & \mbox{\cref{sec:sum}} & \mbox{\hyperref[n:norm]{p.~\pageref*{n:norm}}}\\
+$z$ & a parameter in $(0,1)$ & \mbox{\cref{sec:sum}} & \mbox{\hyperref[n:norm]{p.~\pageref*{n:norm}}}\\
+$j(x)$ & number of nonzero coordinates of $x$ & \mbox{\cref{sec:sum}} & \mbox{\hyperref[n:support]{p.~\pageref*{n:support}}}\\
+$F(z)$ & weighted sum of the inverse two-point function, $\sum_xz^{|x|}D(x)$ & \mbox{\cref{sec:sum}} & (\ref*{eq:F}), \mbox{\hyperref[eq:F]{p.~\pageref*{eq:F}}}\\
+$\lambda$ in (\ref*{eq:pair}) & weight of a further nonzero coordinate & \mbox{\cref{sec:sum}} & (\ref*{eq:pair}), \mbox{\hyperref[eq:pair]{p.~\pageref*{eq:pair}}}\\
+$dk$ & uniform probability on $\T^d$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:haar]{p.~\pageref*{n:haar}}}\\
+$\mathcal E(k)$ & sum over the coordinates of $1-\cos k_a$ & \mbox{\cref{sec:strict}} & (\ref*{eq:Ek}), \mbox{\hyperref[eq:Ek]{p.~\pageref*{eq:Ek}}}\\
+$\nu$ & spectral measure of $G$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:spectral]{p.~\pageref*{n:spectral}}}\\
+$g(k)$ & density of $\nu$ & \mbox{\cref{sec:strict}} & (\ref*{eq:density}), \mbox{\hyperref[eq:density]{p.~\pageref*{eq:density}}}\\
+$\Pi$ & the plane $x_1=0$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:plane]{p.~\pageref*{n:plane}}}\\
+$x_1$ & first coordinate of a site $x$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:plane]{p.~\pageref*{n:plane}}}\\
+$A$ & bounded function of finitely many spins in $\Pi$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:A]{p.~\pageref*{n:A}}}\\
+$h(x)$ & conditional mean given the spins on $\Pi$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:h]{p.~\pageref*{n:h}}}\\
+$p$ & hitting law on $\Pi$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:p]{p.~\pageref*{n:p}}}\\
+$\Pi_0$ & finite part of $\Pi$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:Pi0]{p.~\pageref*{n:Pi0}}}\\
+$h_0$ & image of $v_0$ in $L^2(g\,dk)$ & \mbox{\cref{sec:strict}} & \mbox{\hyperref[n:h0]{p.~\pageref*{n:h0}}}\\
+$t$ & hyperbolic tangent of the inverse temperature & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:t]{p.~\pageref*{n:t}}}\\
+$\gamma$ & two-point function at a nearest neighbour & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:gam]{p.~\pageref*{n:gam}}}\\
+$X_0$, $Y_0$ & spins at $0$ and $e_1$ & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:X0]{p.~\pageref*{n:X0}}}\\
+$\Lambda_1$ & finite set of sites containing $0$ on one side & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:Lam1b]{p.~\pageref*{n:Lam1b}}}\\
+$m$ & law of one side & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:m]{p.~\pageref*{n:m}}}\\
+$Z'$ & normalization & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:Zp]{p.~\pageref*{n:Zp}}}\\
+$\pi$ & weight of the sets containing $0$ & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:pi]{p.~\pageref*{n:pi}}}\\
+$\kappa$ & constant in (\ref*{eq:CS}) & \mbox{\cref{sec:bond}} & (\ref*{eq:CS}), \mbox{\hyperref[eq:CS]{p.~\pageref*{eq:CS}}}\\
+$\delta$ & unit vector at $0$ & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:delta]{p.~\pageref*{n:delta}}}\\
+$T$, $a$, $b$ & matrix and vectors in the proof of Proposition~\ref*{prop:bond} & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:Tmat]{p.~\pageref*{n:Tmat}}}\\
+$M$ & the matrix $T(1-T^2)^{-1}$ & \mbox{\cref{sec:bond}} & \mbox{\hyperref[n:M]{p.~\pageref*{n:M}}}\\
+$\Gamma(k)$, $W_d$ & mean of $\cos k_a$, $\int(1-\Gamma)^{-1}dk$ & \mbox{\cref{sec:crit}} & \mbox{\hyperref[n:Cos]{p.~\pageref*{n:Cos}}}\\
+$W^*$ & the number $1.5164$ & \mbox{\cref{sec:crit}} & \mbox{\hyperref[n:Wstar]{p.~\pageref*{n:Wstar}}}\\
+$r$, $J$ & $21/5$, constant in the moment test & \mbox{\cref{sec:crit}} & (\ref*{eq:test}), \mbox{\hyperref[eq:test]{p.~\pageref*{eq:test}}}\\
+$s$, $\tau_s$, $\mathsf A_s$, $\mathsf B_s$ & $|S_0|$, $\tanh(\beta_cs)$, the two test functions & \mbox{\cref{sec:crit}} &
+\mbox{\hyperref[n:s]{p.~\pageref*{n:s}}}\\
+$W'_d$ & integral of the squared inverse symbol, $\int(1-\Gamma)^{-2}dk$ & \mbox{\cref{sec:crit}} & \mbox{\hyperref[n:loo]{p.~\pageref*{n:loo}}}\\
+$\Cov$, $\Var$, $\sech$ & covariance, variance, hyperbolic secant & \mbox{\cref{sec:inverse}} & (\ref*{eq:coef}), \mbox{\hyperref[eq:coef]{p.~\pageref*{eq:coef}}}\\
+$\artanh$ & inverse hyperbolic tangent & \mbox{\cref{sec:crit}} & \mbox{\hyperref[n:artanh]{p.~\pageref*{n:artanh}}}\\
+\end{longtable}}
+\end{document}
